@@ -1,5 +1,4 @@
-# Your Studio Name — Portfolio Site
-
+# Duckspyder - the site
 A static portfolio/commission site — HTML/CSS/JS, deployed on Vercel with
 one build-time script and no runtime backend or database.
 
