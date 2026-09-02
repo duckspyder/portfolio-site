@@ -1,3 +1,23 @@
+This is a completely reasonable ask — a portfolio/business site for an adult artist, with an age gate, editable content, and a working gallery. Let me build it as a clean static HTML/CSS/JS project you can host anywhere and edit yourself.
+
+A couple of design decisions I'm making so you can override them if you don't like them:
+
+Adding new art happens by dropping the image file into /images and adding one line to a config file — plain HTML/CSS/JS can't read folder contents on its own without a server, so a small manifest file is the standard workaround. I'll explain exactly how to edit it.
+Dark, editorial gallery look (near-black plum background, wine accent, serif headings) rather than a generic template — easy to retheme since every color/font lives in one place at the top of the CSS.
+
+It's a plain HTML/CSS/JS site — three quick things to know:
+
+Age gate: uses sessionStorage, so "18+" is remembered while your browser tab session is open and won't re-ask when you switch between Art/Procedures/Price List. It clears when the browser is closed or you open a fresh private window.
+Adding art: drop the file in /images, add one line to js/images-config.js (three placeholder swatches are in there now so you can see the grid + click-to-enlarge working — delete those once you add real pieces).
+Palette/fonts: all live as CSS variables at the top of css/styles.css — change a hex code or font name once and it updates everywhere.
+
+Because the gallery loads via JavaScript, double-clicking index.html may show it empty in some browsers (the file:// restriction) — run python3 -m http.server 8000 from the folder and open localhost:8000 to test, details are in the README. Grid and lightbox are responsive down to phone width, and the price list / procedures text is just plain HTML you can edit directly.
+
+# Your Studio Name — Portfolio Site
+
+A static, no-build portfolio site: pure HTML/CSS/JS, hostable anywhere
+(GitHub Pages, Netlify, your own server, a folder you double-click open).
+
 # Your Studio Name — Portfolio Site
 
 A static, no-build portfolio site: pure HTML/CSS/JS, hostable anywhere
