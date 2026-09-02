@@ -1,0 +1,9 @@
+{
+  "name": "studio-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static portfolio/commission site with build-time gallery generation.",
+  "scripts": {
+    "build": "node scripts/build-gallery.js"
+  }
+}

@@ -129,6 +129,7 @@
 
   let currentIndex = 0;
   let lastFocusedElement = null;
+  let scrollYBeforeLock = 0;
 
   function showImage(index) {
     const image = images[index];
@@ -148,12 +149,24 @@
     showImage(index);
     lightbox.hidden = false;
     closeBtn.focus();
-    document.body.style.overflow = "hidden";
+
+    // iOS Safari ignores `overflow: hidden` on <body> and still lets the
+    // page rubber-band/scroll behind a fixed overlay. Locking via
+    // position:fixed + top offset is the standard workaround.
+    scrollYBeforeLock = window.scrollY;
+    document.body.style.position = "fixed";
+    document.body.style.top = "-" + scrollYBeforeLock + "px";
+    document.body.style.left = "0";
+    document.body.style.right = "0";
   }
 
   function closeLightbox() {
     lightbox.hidden = true;
-    document.body.style.overflow = "";
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    window.scrollTo(0, scrollYBeforeLock);
     if (lastFocusedElement) lastFocusedElement.focus();
   }
 
@@ -179,6 +192,46 @@
     if (e.key === "ArrowRight") showNext();
     if (e.key === "ArrowLeft") showPrev();
   });
+
+  /* ---------------------------------------------------------
+     SWIPE NAVIGATION (touch devices)
+     Swipe left/right on the image to move between pieces,
+     matching the gesture people already expect from photo apps.
+     --------------------------------------------------------- */
+  const SWIPE_THRESHOLD_PX = 40;
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  lightbox.addEventListener(
+    "touchstart",
+    function (e) {
+      const touch = e.changedTouches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    },
+    { passive: true }
+  );
+
+  lightbox.addEventListener(
+    "touchend",
+    function (e) {
+      const touch = e.changedTouches[0];
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touch.clientY - touchStartY;
+
+      // Ignore mostly-vertical swipes so they don't fight page scroll.
+      if (Math.abs(deltaX) < SWIPE_THRESHOLD_PX || Math.abs(deltaX) < Math.abs(deltaY)) {
+        return;
+      }
+
+      if (deltaX < 0) {
+        showNext();
+      } else {
+        showPrev();
+      }
+    },
+    { passive: true }
+  );
 
   /* ===========================================================
      MISC

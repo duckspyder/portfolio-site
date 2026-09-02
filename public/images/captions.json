@@ -1,0 +1,8 @@
+{
+  "_comment": "Optional. Key = exact filename in this folder. Only add an entry if you want to override the auto-generated title/alt text. Anything not listed here still shows up in the gallery with a title guessed from its filename.",
+
+  "_example-piece-01.jpg": {
+    "alt": "Portrait study, ink on paper",
+    "title": "Portrait Study I"
+  }
+}

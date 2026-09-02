@@ -250,6 +250,7 @@ main {
   aspect-ratio: 1 / 1;
   border: none;
   padding: 0;
+  touch-action: manipulation; /* prevents the double-tap-to-zoom delay on mobile */
 }
 
 .gallery__item img {
@@ -371,6 +372,12 @@ main {
   align-items: center;
   justify-content: center;
   padding: var(--space-md);
+  /* iPhone notch / home-indicator safe areas */
+  padding-top: max(var(--space-md), env(safe-area-inset-top));
+  padding-bottom: max(var(--space-md), env(safe-area-inset-bottom));
+  padding-left: max(var(--space-md), env(safe-area-inset-left));
+  padding-right: max(var(--space-md), env(safe-area-inset-right));
+  touch-action: pan-y; /* allow the swipe gesture main.js listens for */
 }
 
 .lightbox__img {
@@ -392,13 +399,19 @@ main {
 
 .lightbox__close {
   position: absolute;
-  top: var(--space-sm);
-  right: var(--space-md);
+  top: max(var(--space-sm), env(safe-area-inset-top));
+  right: max(var(--space-md), env(safe-area-inset-right));
   background: none;
   border: none;
   color: var(--color-text);
   font-size: 2rem;
   line-height: 1;
+  /* 44px is Apple/Google's recommended minimum touch target */
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .lightbox__nav {
@@ -411,9 +424,14 @@ main {
   font-size: 3rem;
   line-height: 1;
   padding: var(--space-sm);
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.lightbox__nav--prev { left: var(--space-xs); }
-.lightbox__nav--next { right: var(--space-xs); }
+.lightbox__nav--prev { left: max(var(--space-xs), env(safe-area-inset-left)); }
+.lightbox__nav--next { right: max(var(--space-xs), env(safe-area-inset-right)); }
 .lightbox__nav:hover { color: var(--color-accent-soft); }
 
 /* =============================================================
@@ -439,13 +457,29 @@ main {
 
   .tabs { gap: var(--space-md); }
 
+  .tabs__btn {
+    /* keep tap target tall even though the text is small */
+    padding: 0.7em 0;
+  }
+
   .gallery {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: var(--space-xs);
   }
 
-  .lightbox__nav { font-size: 2.2rem; padding: var(--space-xs); }
+  .lightbox__nav { font-size: 2.2rem; }
   .lightbox__close { font-size: 1.6rem; }
 
   .price-row { padding: var(--space-xs) var(--space-sm); }
+
+  /* Full-width, stacked age-gate buttons are much easier to tap
+     accurately than side-by-side ones on a narrow phone screen. */
+  .age-gate__actions {
+    flex-direction: column;
+  }
+  .age-gate__actions .btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.9em 1.6em; /* taller tap target */
+  }
 }
