@@ -46,6 +46,10 @@
 /* =============================================================
    RESET & BASE
    ============================================================= */
+   [hidden] {
+  display: none !important;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
