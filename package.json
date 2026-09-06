@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "description": "Static portfolio/commission site with build-time gallery generation.",
   "scripts": {
-    "build": "node scripts/build-gallery.js"
-  }
+  "build": "node scripts/fetch-drive-images.js && node scripts/build-gallery.js"
+}
 }
