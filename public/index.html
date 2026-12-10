@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio, commission procedures, and pricing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
 <div id="age-gate" class="age-gate">
   <div class="age-gate__panel">
     <p class="age-gate__eyebrow">This site contains mature artwork</p>
-    <h1 class="age-gate__title">Are you 18 or older?</h1>
+    <h1 class="heading age-gate__title">Are you 18 or older?</h1>
     <p class="age-gate__body">
       You must be at least 18 years old to view this content. By entering, you confirm you meet the age requirement in your country of residence.
     </p>
@@ -35,7 +35,7 @@
 <div id="site" class="site" hidden>
 
   <header class="masthead">
-    <a href="#" class="masthead__name" data-tab-link="art">Duckspyder</a>
+    <a href="#" class="heading masthead__name" data-tab-link="art">Duckspyder</a>
 
     <nav class="tabs" aria-label="Main sections">
       <button class="tabs__btn is-active" data-tab="art" aria-current="page">Art</button>
@@ -50,7 +50,7 @@
     <!-- ===================== ART TAB ===================== -->
     <section id="tab-art" class="tab-panel is-active" aria-labelledby="tab-art-heading">
       <div class="section-intro">
-        <h2 id="tab-art-heading" class="section-intro__title">Selected work</h2>
+        <h2 id="tab-art-heading" class="heading section-intro__title">Selected <span class="label-block">work</span></h2>
         <p class="section-intro__body">
           My work so far, tap on any to enlarge it.
         </p>
@@ -67,7 +67,7 @@
     <!-- ===================== PROCEDURES TAB ===================== -->
     <section id="tab-procedures" class="tab-panel" aria-labelledby="tab-procedures-heading">
       <div class="section-intro">
-        <h2 id="tab-procedures-heading" class="section-intro__title">How commissions work</h2>
+        <h2 id="tab-procedures-heading" class="heading section-intro__title">How commissions <span class="label-block">work</span></h2>
         <p class="section-intro__body">
           Here's what to expect when working with me :)
         </p>
@@ -77,35 +77,35 @@
         <li class="steps__item">
           <span class="steps__index">01</span>
           <div>
-            <h3 class="steps__title">Enquiry</h3>
+            <h3 class="subheading steps__title">Enquiry</h3>
             <p class="steps__body">Send a description of what you'd like, along with any references. I'll confirm whether I can take it on and give you a rough timeline.</p>
           </div>
         </li>
         <li class="steps__item">
           <span class="steps__index">02</span>
           <div>
-            <h3 class="steps__title">Deposit</h3>
+            <h3 class="subheading steps__title">Deposit</h3>
             <p class="steps__body">A non-refundable deposit secures your place in the queue. This is deducted from the final price.</p>
           </div>
         </li>
         <li class="steps__item">
           <span class="steps__index">03</span>
           <div>
-            <h3 class="steps__title">Sketch</h3>
+            <h3 class="subheading steps__title">Sketch</h3>
             <p class="steps__body">You'll receive a rough sketch for approval before I move on to line art and colour. One round of revisions is included at this stage.</p>
           </div>
         </li>
         <li class="steps__item">
           <span class="steps__index">04</span>
           <div>
-            <h3 class="steps__title">Final delivery</h3>
+            <h3 class="subheading steps__title">Final delivery</h3>
             <p class="steps__body">Once the remaining balance is paid, you'll receive the finished piece in full resolution.</p>
           </div>
         </li>
       </ol>
 
       <div class="notice-box">
-        <h3 class="notice-box__title">Content boundaries</h3>
+        <h3 class="subheading notice-box__title">Content boundaries</h3>
         <p class="notice-box__body">
           List what you will and won't draw here, along with any platform or payment restrictions your clients should know about.
         </p>
@@ -115,7 +115,7 @@
     <!-- ===================== PRICE LIST TAB ===================== -->
     <section id="tab-prices" class="tab-panel" aria-labelledby="tab-prices-heading">
       <div class="section-intro">
-        <h2 id="tab-prices-heading" class="section-intro__title">Pricing</h2>
+        <h2 id="tab-prices-heading" class="heading section-intro__title"><span class="label-block">Pricing</span></h2>
         <p class="section-intro__body">
           Starting prices in USD. Final quotes depend on complexity — get in touch for an exact figure.
         </p>
@@ -153,11 +153,36 @@
       </div>
 
       <div class="notice-box">
-        <h3 class="notice-box__title">Payment &amp; usage</h3>
+        <h3 class="subheading notice-box__title">Payment &amp; usage</h3>
         <p class="notice-box__body">
           Note accepted payment methods, turnaround times, and what usage rights the client receives, here.
         </p>
       </div>
+    </section>
+
+    <!-- ===================== LINKS TAB ===================== -->
+    <section id="tab-links" class="tab-panel" aria-labelledby="tab-links-heading">
+      <div class="section-intro">
+        <h2 id="tab-links-heading" class="heading section-intro__title">Find me <span class="label-block">elsewhere</span></h2>
+        <p class="section-intro__body">
+          Follow along, see extra content, or support the work.
+        </p>
+      </div>
+
+      <ul class="link-list">
+        <li class="link-list__item">
+          <a class="link-list__link" href="https://reddit.com/u/acoolperson6969" target="_blank" rel="noopener noreferrer">
+            <span class="link-list__name">Reddit</span>
+            <span class="link-list__desc">u/acoolperson6969</span>
+          </a>
+        </li>
+        <!-- <li class="link-list__item">
+          <a class="link-list__link" href="https://patreon.com/yourusername" target="_blank" rel="noopener noreferrer">
+            <span class="link-list__name">Patreon</span>
+            <span class="link-list__desc">Support the work, early access</span>
+          </a>
+        </li> -->
+      </ul>
     </section>
 
   </main>
@@ -167,30 +192,7 @@
   </footer>
 
 </div>
-<!-- ===================== LINKS TAB ===================== -->
-<section id="tab-links" class="tab-panel" aria-labelledby="tab-links-heading">
-  <div class="section-intro">
-    <h2 id="tab-links-heading" class="section-intro__title">Find me elsewhere</h2>
-    <p class="section-intro__body">
-      Follow along, see extra content, or support the work.
-    </p>
-  </div>
 
-  <ul class="link-list">
-    <li class="link-list__item">
-      <a class="link-list__link" href="https://reddit.com/u/acoolperson6969" target="_blank" rel="noopener noreferrer">
-        <span class="link-list__name">Reddit</span>
-        <span class="link-list__desc">u/acoolperson6969</span>
-      </a>
-    </li>
-    <!-- <li class="link-list__item">
-      <a class="link-list__link" href="https://patreon.com/yourusername" target="_blank" rel="noopener noreferrer">
-        <span class="link-list__name">Patreon</span>
-        <span class="link-list__desc">Support the work, early access</span>
-      </a>
-    </li> -->
-  </ul>
-</section>
 <!-- ============================================= -->
 <!-- LIGHTBOX (enlarged image view)                 -->
 <!-- ============================================= -->
